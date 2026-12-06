@@ -1,0 +1,84 @@
+# PR Truce Configuration
+# Docs: https://github.com/LL333111/pr-truce
+
+# 'summary' only updates the sticky PR review summary (recommended for getting started).
+# Switch to 'gate' once your team wants to enforce the 'PR Truce Gate' branch check.
+mode: summary
+
+max_rounds: 3
+max_thread_replies: 4
+lock_contract_round: 1
+# Approvals needed before "Ready to merge"; other requested reviewers who never reviewed become optional
+required_approvals: 1
+
+classification:
+  # triage | review_state | blocking | non_blocking
+  unlabeled_mode: triage
+  blocking_prefixes:
+    - blocking
+    - blocker
+    - issue
+    - bug
+    - security
+    - important
+    - critical
+    - must
+    - p0
+    - p1
+  non_blocking_prefixes:
+    - nit
+    - nitpick
+    - suggestion
+    - thought
+    - praise
+    - question
+    - chore
+    - optional
+    - fyi
+    - minor
+    - p2
+    - p3
+
+ai_bot_policy:
+  enabled: true
+  downgrade_nits: true
+  max_rounds: 2
+  # Bot comments with no severity rating (e.g. Copilot): collapse | needs_triage
+  unrated: collapse
+  # Bot comments rated medium (e.g. Gemini): collapse | needs_triage
+  medium: collapse
+  known_bots:
+    - coderabbitai[bot]
+    - cursor[bot]
+    - copilot-pull-request-reviewer[bot]
+    - chatgpt-codex-connector[bot]
+    - openai-codex[bot]
+    - qodo-merge-pro[bot]
+    - greptile-apps[bot]
+    - claude[bot]
+    - sourcery-ai[bot]
+    - github-code-quality[bot]
+    - gemini-code-assist[bot]
+
+defer:
+  enabled: true
+  # Who can confirm /defer: reviewer_or_maintainer | maintainer | anyone
+  allowed_authors: reviewer_or_maintainer
+  issue_labels:
+    - "pr-truce:deferred"
+    - "follow-up"
+  resolve_thread: true
+
+circuit_breaker:
+  # Optional: set enabled: true to surface 3-round sync banners and 'needs-sync' labels
+  enabled: false
+  label: "needs-sync"
+  escalate_to: []
+
+gate:
+  check_name: "PR Truce Gate"
+  fail_on_circuit_breaker: false
+  fail_on_needs_triage: false
+
+dashboard:
+  show_footer: true
