@@ -9,6 +9,9 @@ on:
     types: [created, edited]
   issue_comment:
     types: [created]
+  schedule:
+    - cron: "*/15 * * * *"   # keeps every summary fresh, fork PRs included
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,7 +20,7 @@ permissions:
   # checks: write   # Uncomment when switching mode to 'gate'
 
 concurrency:
-  group: pr-truce-${{ github.event.pull_request.number || github.event.issue.number }}
+  group: pr-truce-${{ github.event.pull_request.number || github.event.issue.number || 'sweep' }}
   cancel-in-progress: false
 
 jobs:
@@ -26,6 +29,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: LL333111/pr-truce@v0.4.0
+      - uses: LL333111/pr-truce@main
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
